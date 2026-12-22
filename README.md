@@ -24,7 +24,6 @@ void-the-raws analyze <root> [options]
 **Options:**
 
 - `-e, --export-dir-name <name>` - Name of subdirectory with exported JPEGs (default: "Export")
-- `-d, --export-date-prefix` - Whether exports are prefixed with a date (e.g. YYYYMMDD-raw_filename.jpg)
 - `-r, --type-raw <ext>` - Extension of RAW files (default: "ARW")
 - `-t, --type-edited <ext>` - Extension of edited files (default: "jpg")
 - `-s, --sort <field>` - Sort by: name, size, or files (sorts by RAW file count) (default: "name")
