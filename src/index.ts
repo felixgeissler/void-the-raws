@@ -6,6 +6,7 @@ import { existsSync } from 'fs';
 import { unlink } from 'fs/promises';
 import path from 'path';
 import { exit } from 'process';
+import { isUnreadable } from './exif-helper';
 import { getH265Path, getMp4Codec, reencodeMp4ToH265 } from './ffmpeg-helper';
 import {
   getDirectorySize,
@@ -165,16 +166,26 @@ program
           console.log(
             `Fetching EXIF metadata from ${file} (${Math.round(((index + 1) / all.length) * 100)}%) ...`
           );
+          const isUnrated = !exifMetadata.Rating || exifMetadata.Rating < 1;
+          const unreadable = isUnrated && isUnreadable(exifMetadata);
           return {
             file,
             exifMetadata,
-            markedForDeletion: !exifMetadata.Rating || exifMetadata.Rating < 1,
+            unreadable,
+            markedForDeletion: isUnrated && !unreadable,
           };
         })
       )
     ).sort((a, b) => a.file.localeCompare(b.file));
 
-    for (const { file, exifMetadata, markedForDeletion } of filesWithMetadata) {
+    const unreadableFiles = filesWithMetadata.filter(f => f.unreadable);
+    for (const {
+      file,
+      exifMetadata,
+      unreadable,
+      markedForDeletion,
+    } of filesWithMetadata) {
+      if (unreadable) continue; // listed separately below
       const fileName = path.basename(file);
       const rating = exifMetadata.Rating || 0;
       const shotAt =
@@ -195,6 +206,17 @@ program
         console.log(chalk.red(`${log}`));
       } else {
         console.log(chalk.green(`${log}`));
+      }
+    }
+
+    if (unreadableFiles.length > 0) {
+      console.log(
+        chalk.yellow(
+          `\n⚠️  Keeping ${unreadableFiles.length} files that could not be read:`
+        )
+      );
+      for (const { file } of unreadableFiles) {
+        console.log(chalk.yellow(`  - ${file}`));
       }
     }
 
