@@ -24,16 +24,16 @@ void-the-raws analyze <root> [options]
 **Options:**
 
 - `-e, --export-dir-name <name>` - Name of subdirectory with exported JPEGs (default: "Export")
-- `-dp, --export-date-prefix` - Whether exports are prefixed with a date (e.g. YYYYMMDD-raw_filename.jpg)
-- `-tr, --type-raw <ext>` - Extension of RAW files (default: "ARW")
-- `-te, --type-edited <ext>` - Extension of edited files (default: "jpg")
+- `-d, --export-date-prefix` - Whether exports are prefixed with a date (e.g. YYYYMMDD-raw_filename.jpg)
+- `-r, --type-raw <ext>` - Extension of RAW files (default: "ARW")
+- `-t, --type-edited <ext>` - Extension of edited files (default: "jpg")
 - `-s, --sort <field>` - Sort by: name, size, or files (sorts by RAW file count) (default: "name")
 
 **Example:**
 
 ```bash
 void-the-raws analyze /path/to/photos -s size
-void-the-raws analyze /path/to/photos -tr CR2 -te jpeg -e Exports
+void-the-raws analyze /path/to/photos -r CR2 -t jpeg -e Exports
 ```
 
 ### clean
@@ -51,15 +51,15 @@ void-the-raws clean <dir> [options]
 **Options:**
 
 - `-e, --export-dir-name <name>` - Name of subdirectory with exported JPEGs (default: "Export")
-- `-dp, --export-date-prefix` - Whether exports are prefixed with a date (e.g. YYYYMMDD-raw_filename.jpg)
-- `-tr, --type-raw <ext>` - Extension of RAW files (default: "ARW")
-- `-te, --type-edited <ext>` - Extension of edited files (default: "jpg")
+- `-d, --export-date-prefix` - Whether exports are prefixed with a date (e.g. YYYYMMDD-raw_filename.jpg)
+- `-r, --type-raw <ext>` - Extension of RAW files (default: "ARW")
+- `-t, --type-edited <ext>` - Extension of edited files (default: "jpg")
 
 **Example:**
 
 ```bash
 void-the-raws clean /path/to/album
-void-the-raws clean /path/to/album -tr NEF -te jpg --export-date-prefix
+void-the-raws clean /path/to/album -r NEF -t jpg --export-date-prefix
 ```
 
 ### encode
@@ -103,7 +103,7 @@ void-the-raws fix-gps-metadata <dir> [options]
 
 - `-e, --export-dir-name <name>` - Name of subdirectory with exported JPEGs (default: "Export")
 - `-v, --verbose` - Enable verbose output / debug mode (default: false)
-- `-te, --type-edited <ext>` - Extension of edited files (default: "jpg")
+- `-t, --type-edited <ext>` - Extension of edited files (default: "jpg")
 
 **Example:**
 

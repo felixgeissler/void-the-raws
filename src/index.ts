@@ -29,11 +29,11 @@ program
     'Export'
   )
   .option(
-    '-dp, --export-date-prefix',
+    '-d, --export-date-prefix',
     'Whether or not the exports are prefixed with a date (e.g. YYYYMMDD-raw_filename.jpg)'
   )
-  .option('-tr, --type-raw <ext>', 'Extension of RAW files', 'ARW')
-  .option('-te, --type-edited <ext>', 'Extension of edited files', 'jpg')
+  .option('-r, --type-raw <ext>', 'Extension of RAW files', 'ARW')
+  .option('-t, --type-edited <ext>', 'Extension of edited files', 'jpg')
   .action(
     async (
       dir: string,
@@ -305,7 +305,7 @@ program
     'Export'
   )
   .option('-v, --verbose', 'Enable verbose output / debug mode', false)
-  .option('-te, --type-edited <ext>', 'Extension of edited files', 'jpg')
+  .option('-t, --type-edited <ext>', 'Extension of edited files', 'jpg')
   .action(
     async (
       dir: string,
@@ -432,8 +432,8 @@ program
     'Name of a subdirectory with exported JPEGs',
     'Export'
   )
-  .option('-tr, --type-raw <ext>', 'Extension of RAW files', 'ARW')
-  .option('-te, --type-edited <ext>', 'Extension of edited files', 'jpg')
+  .option('-r, --type-raw <ext>', 'Extension of RAW files', 'ARW')
+  .option('-t, --type-edited <ext>', 'Extension of edited files', 'jpg')
   .option(
     '-s, --sort <field>',
     'Sort by: name, size, or files (sorts by RAW file count)',
