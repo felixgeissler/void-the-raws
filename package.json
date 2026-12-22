@@ -35,8 +35,8 @@
     "typescript": "^5.5.3",
     "typescript-eslint": "^7.16.1"
   },
-  "packageManager": "yarn@4.3.1+sha224.934d21773e22af4b69a7032a2d3b4cb38c1f7c019624777cc9916b23",
+  "packageManager": "yarn@4.19.0+sha256.070ffef2a2b6877cd871864c16e29e8dd64a1a69cb493aaf4836c9d53c143163",
   "volta": {
-    "node": "24.12.0"
+    "node": "24.24.0"
   }
 }
