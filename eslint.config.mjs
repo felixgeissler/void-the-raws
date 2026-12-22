@@ -13,7 +13,7 @@ const compat = new FlatCompat({
 
 export default [
   {
-    ignores: ['.yarn', 'build', '.pnp.*'],
+    ignores: ['.yarn', 'dist', '.pnp.*'],
   },
   ...compat
     .extends(
