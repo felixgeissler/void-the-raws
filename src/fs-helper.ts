@@ -12,6 +12,20 @@ export const getFilesByExtension = async (
   );
 };
 
+export const getRawsWithoutEdits = (
+  rawFiles: string[],
+  editedFiles: string[],
+  hasDatePrefix = false
+) => {
+  const getStem = (file: string) => path.parse(file).name.toLowerCase();
+  const editedStems = new Set(
+    editedFiles.map(file =>
+      getStem(hasDatePrefix ? file.replace(/^\d{8}-/, '') : file)
+    )
+  );
+  return rawFiles.filter(file => !editedStems.has(getStem(file)));
+};
+
 export const getFilesByPrefix = async (directory: string, prefix: string) => {
   const files = await readdir(directory);
   return files.filter(file => file.startsWith(prefix));

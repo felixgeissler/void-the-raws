@@ -11,6 +11,7 @@ import {
   getDirectorySize,
   getFilesByExtension,
   getFilesByPrefix,
+  getRawsWithoutEdits,
   getSubdirectories,
 } from './fs-helper';
 import { version } from './version';
@@ -95,14 +96,10 @@ program
         exit(1);
       }
 
-      const compareFiles = options.exportDatePrefix
-        ? editedFiles.map(editedFile => editedFile.replace(/^\d{8}-/, ''))
-        : editedFiles;
-      const rawsWithoutEdits = rawFiles.filter(
-        rawFile =>
-          !compareFiles.includes(
-            rawFile.replace(options.typeRaw, options.typeEdited)
-          )
+      const rawsWithoutEdits = getRawsWithoutEdits(
+        rawFiles,
+        editedFiles,
+        options.exportDatePrefix
       );
 
       console.log(`${rawFiles.length} raw files (*.${options.typeRaw})`);
