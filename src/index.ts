@@ -312,6 +312,7 @@ program
       options: {
         verbose: boolean;
         exportDirName: string;
+        typeEdited: string;
       }
     ) => {
       const updateGpsFromCreationDate = async (filePath: string) => {
@@ -386,7 +387,7 @@ program
 
       let editedFiles: string[] = [];
       try {
-        editedFiles = await getFilesByExtension(exportDir, 'jpg');
+        editedFiles = await getFilesByExtension(exportDir, options.typeEdited);
       } catch {
         console.error(
           `Could not read export directory: ${exportDir}. Make sure it exists or consider using the --export-dir-name <name> option.`
@@ -395,7 +396,7 @@ program
       }
 
       if (editedFiles.length === 0) {
-        console.log('No  files found.');
+        console.log(`No ${options.typeEdited} files found.`);
         exit(0);
       }
 
