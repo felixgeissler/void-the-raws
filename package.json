@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@inquirer/prompts": "^10.0.1",
-    "chalk": "^5.6.2",
+    "chalk": "^6.0.1",
     "commander": "^12.1.0",
     "exiftool-vendored": "^30.5.0"
   },
@@ -29,7 +29,7 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
     "prettier": "^3.10.3",
-    "typescript": "^5.9.3",
+    "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0"
   },
   "packageManager": "yarn@4.19.0+sha256.070ffef2a2b6877cd871864c16e29e8dd64a1a69cb493aaf4836c9d53c143163",
