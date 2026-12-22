@@ -433,7 +433,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@photostructure/tz-lookup@npm:^11.2.1":
+"@photostructure/tz-lookup@npm:^11.8.0":
   version: 11.8.0
   resolution: "@photostructure/tz-lookup@npm:11.8.0"
   checksum: 10c0/95795bce6db2c6ddca1cfc8e8d5c64d5a5f5b30311618c9f3e7f3af74c4e9ba32c074da63fd074e6628721bac738744fe9139189213699a201cd2d54af148a83
@@ -461,7 +461,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/luxon@npm:^3.7.1":
+"@types/luxon@npm:^3.7.6":
   version: 3.7.6
   resolution: "@types/luxon@npm:3.7.6"
   checksum: 10c0/135c55910d8f4fb615cbfaa93b173e57e3eed9731da683005acdb84dba5ece5dbbf56cc82330015ccf5247a6e84fefbb2e2ebe255c957636f604f79efacb4214
@@ -679,10 +679,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"batch-cluster@npm:^15.0.1":
-  version: 15.0.1
-  resolution: "batch-cluster@npm:15.0.1"
-  checksum: 10c0/e68feb93087b58726824f2abeaf7f389b7f9e3ab084ad300b2516accefa1a13cbcc4bb60fd4673c57f32929c9ad515f3ffd3005c59ebbe875bad887ea955051b
+"batch-cluster@npm:^19.6.0":
+  version: 19.6.0
+  resolution: "batch-cluster@npm:19.6.0"
+  checksum: 10c0/6439518701a6d9760fc9b51444d831a9cd00117ad16ea9accc8a9b6d875319abe892d91217c6fe0803705086c61ddf48f235d1a10ceb89bebe35bb1771d6df91
   languageName: node
   linkType: hard
 
@@ -954,31 +954,31 @@ __metadata:
   languageName: node
   linkType: hard
 
-"exiftool-vendored.exe@npm:13.35.1":
-  version: 13.35.1
-  resolution: "exiftool-vendored.exe@npm:13.35.1"
+"exiftool-vendored.exe@npm:13.69.0":
+  version: 13.69.0
+  resolution: "exiftool-vendored.exe@npm:13.69.0"
   conditions: os=win32
   languageName: node
   linkType: hard
 
-"exiftool-vendored.pl@npm:13.35.0":
-  version: 13.35.0
-  resolution: "exiftool-vendored.pl@npm:13.35.0"
+"exiftool-vendored.pl@npm:13.69.0":
+  version: 13.69.0
+  resolution: "exiftool-vendored.pl@npm:13.69.0"
   bin:
     exiftool: bin/exiftool
   conditions: "!os=win32"
   languageName: node
   linkType: hard
 
-"exiftool-vendored@npm:^30.5.0":
-  version: 30.5.0
-  resolution: "exiftool-vendored@npm:30.5.0"
+"exiftool-vendored@npm:^39.6.0":
+  version: 39.6.0
+  resolution: "exiftool-vendored@npm:39.6.0"
   dependencies:
-    "@photostructure/tz-lookup": "npm:^11.2.1"
-    "@types/luxon": "npm:^3.7.1"
-    batch-cluster: "npm:^15.0.1"
-    exiftool-vendored.exe: "npm:13.35.1"
-    exiftool-vendored.pl: "npm:13.35.0"
+    "@photostructure/tz-lookup": "npm:^11.8.0"
+    "@types/luxon": "npm:^3.7.6"
+    batch-cluster: "npm:^19.6.0"
+    exiftool-vendored.exe: "npm:13.69.0"
+    exiftool-vendored.pl: "npm:13.69.0"
     he: "npm:^1.2.0"
     luxon: "npm:^3.7.2"
   dependenciesMeta:
@@ -986,7 +986,7 @@ __metadata:
       optional: true
     exiftool-vendored.pl:
       optional: true
-  checksum: 10c0/ee4d65b3a51d3bf4c5295ab3c76c58828cc69f112b8967aebe59b8d66399b245e98f951d8ed220296fce28c9864bb97b354b0a8742bc0a66c8fa0d93bbf0ed4b
+  checksum: 10c0/ae4c8533ce04adaa68923e01f263c01957ff82ce15207baea5f9991c211cbb023e84bea9e9ecf9630450e82c14d8ede3f32cfbc269be322c0338f057514ffd68
   languageName: node
   linkType: hard
 
@@ -1563,7 +1563,7 @@ __metadata:
     eslint: "npm:^10.17.0"
     eslint-config-prettier: "npm:^10.2.0"
     eslint-plugin-prettier: "npm:^5.5.7"
-    exiftool-vendored: "npm:^30.5.0"
+    exiftool-vendored: "npm:^39.6.0"
     prettier: "npm:^3.10.3"
     typescript: "npm:~6.0.3"
     typescript-eslint: "npm:^8.76.0"
