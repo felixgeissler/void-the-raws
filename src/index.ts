@@ -2,10 +2,11 @@ import { confirm } from '@inquirer/prompts';
 import chalk from 'chalk';
 import { Command } from 'commander';
 import { ExifDateTime, exiftool } from 'exiftool-vendored';
+import { existsSync } from 'fs';
 import { unlink } from 'fs/promises';
 import path from 'path';
 import { exit } from 'process';
-import { getMp4Codec, reencodeMp4ToH265 } from './ffmpeg-helper';
+import { getH265Path, getMp4Codec, reencodeMp4ToH265 } from './ffmpeg-helper';
 import {
   getDirectorySize,
   getFilesByExtension,
@@ -244,20 +245,36 @@ program
         exit(1);
       }
 
-      let videoDir = path.normalize(dir);
+      // absolute, so ffmpeg can't mistake a file name for an option or protocol
+      const videoDir = path.resolve(dir);
       const mp4Files = await getFilesByExtension(videoDir, 'mp4');
-      videoDir = videoDir.replace(/ /g, '\\ ');
 
       const mp4FilesToReencode: string[] = [];
       for (const mp4File of mp4Files) {
-        const codec = await getMp4Codec(path.join(videoDir, mp4File));
+        const filePath = path.join(videoDir, mp4File);
+        if (existsSync(getH265Path(filePath))) {
+          console.log(
+            `Skipping ${mp4File}: ${path.basename(getH265Path(filePath))} already exists. Delete it to reencode again.`
+          );
+          continue;
+        }
+        let codec: string;
+        try {
+          codec = await getMp4Codec(filePath);
+        } catch {
+          console.error(
+            `⚠️  Skipping ${mp4File}: could not be read by ffprobe.`
+          );
+          process.exitCode = 1;
+          continue;
+        }
         if (codec === 'h264') {
           mp4FilesToReencode.push(mp4File);
         }
       }
 
       if (mp4FilesToReencode.length === 0) {
-        console.log('No MP4 files using H.264 codec found.');
+        console.log('No MP4 files to reencode found.');
         console.log('');
         console.log('Done!');
         return;
@@ -284,9 +301,13 @@ program
       ) {
         const batch = mp4FilesToReencode.slice(i, i + reencodeConcurrencyLimit);
         await Promise.all(
-          batch.map(mp4File => {
-            const filePath = path.join(videoDir, mp4File);
-            return reencodeMp4ToH265(filePath);
+          batch.map(async mp4File => {
+            try {
+              await reencodeMp4ToH265(path.join(videoDir, mp4File));
+            } catch (err) {
+              console.error(`❌ Error with ${mp4File}:`, err);
+              process.exitCode = 1;
+            }
           })
         );
       }
