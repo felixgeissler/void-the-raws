@@ -14,26 +14,23 @@
     "format:fix": "prettier --write ."
   },
   "dependencies": {
-    "@inquirer/prompts": "^5.3.0",
+    "@inquirer/prompts": "^10.0.1",
     "chalk": "^5.6.2",
     "commander": "^12.1.0",
-    "exiftool-vendored": "^30.0.0"
+    "exiftool-vendored": "^30.5.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.1.0",
-    "@eslint/js": "^9.7.0",
-    "@types/figlet": "^1.5.8",
-    "@types/node": "^20.14.11",
-    "@typescript-eslint/eslint-plugin": "^7.16.1",
-    "@typescript-eslint/parser": "^7.16.1",
-    "eslint": "^9.7.0",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-prettier": "^5.2.1",
-    "globals": "^15.8.0",
-    "prettier": "^3.3.3",
-    "prettier-eslint": "^16.3.0",
-    "typescript": "^5.5.3",
-    "typescript-eslint": "^7.16.1"
+    "@eslint/eslintrc": "^3.3.7",
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^24.19.5",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^9.1.2",
+    "eslint-plugin-prettier": "^5.5.7",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^7.18.0"
   },
   "packageManager": "yarn@4.19.0+sha256.070ffef2a2b6877cd871864c16e29e8dd64a1a69cb493aaf4836c9d53c143163",
   "volta": {
