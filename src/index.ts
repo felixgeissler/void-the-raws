@@ -66,7 +66,7 @@ program
       let editedFiles: string[] = [];
       try {
         editedFiles = await getFilesByExtension(exportDir, options.typeEdited);
-      } catch (error) {
+      } catch {
         console.error(
           `Could not read export directory: ${exportDir}. Make sure it exists or consider using the --export-dir-name <name> option.`
         );
@@ -89,7 +89,7 @@ program
       let rawFiles: string[] = [];
       try {
         rawFiles = await getFilesByExtension(rawDir, options.typeRaw);
-      } catch (error) {
+      } catch {
         console.error(`Could not read RAW directory: ${rawDir}.`);
         exit(1);
       }
@@ -387,7 +387,7 @@ program
       let editedFiles: string[] = [];
       try {
         editedFiles = await getFilesByExtension(exportDir, 'jpg');
-      } catch (error) {
+      } catch {
         console.error(
           `Could not read export directory: ${exportDir}. Make sure it exists or consider using the --export-dir-name <name> option.`
         );
@@ -454,7 +454,7 @@ program
       let subdirectories: string[];
       try {
         subdirectories = await getSubdirectories(rootDir);
-      } catch (error) {
+      } catch {
         console.error(`Could not read root directory: ${rootDir}`);
         exit(1);
       }
@@ -495,7 +495,7 @@ program
         let rawFiles: string[] = [];
         try {
           rawFiles = await getFilesByExtension(subdirPath, options.typeRaw);
-        } catch (error) {
+        } catch {
           // Directory doesn't have RAW files or can't be read, skip
         }
 
@@ -508,7 +508,7 @@ program
             options.typeEdited
           );
           exportDirExists = true;
-        } catch (error) {
+        } catch {
           // Export directory doesn't exist or can't be read
         }
 
@@ -527,7 +527,7 @@ program
                 `No subdirectories found (expected export directory '${options.exportDirName}' is missing)`
               );
             }
-          } catch (error) {
+          } catch {
             // Can't read subdirectories
           }
         }

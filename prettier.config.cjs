@@ -1,5 +1,3 @@
-/* eslint-env es6 */
-
 /** @type {import("prettier").Config} */
 const config = {
   /**

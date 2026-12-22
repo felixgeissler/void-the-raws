@@ -21,16 +21,16 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
-    "@eslint/js": "^9.39.5",
+    "@eslint/js": "^10.0.1",
     "@types/node": "^24.19.5",
-    "@typescript-eslint/eslint-plugin": "^7.18.0",
-    "@typescript-eslint/parser": "^7.18.0",
-    "eslint": "^9.39.5",
-    "eslint-config-prettier": "^9.1.2",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
     "prettier": "^3.10.3",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^7.18.0"
+    "typescript-eslint": "^8.76.0"
   },
   "packageManager": "yarn@4.19.0+sha256.070ffef2a2b6877cd871864c16e29e8dd64a1a69cb493aaf4836c9d53c143163",
   "volta": {
